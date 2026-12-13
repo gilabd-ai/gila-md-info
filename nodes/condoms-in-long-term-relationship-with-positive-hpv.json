@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "id": "node-0084",
+  "slug": "condoms-in-long-term-relationship-with-positive-hpv",
+  "youtube": {
+    "videoId": "rlu4hsz8psM",
+    "orientation": "short",
+    "title": "בדיקת פפילומה (HPV) חיובית – האם צריך להשתמש בקונדום בזוגיות קבועה?",
+    "description": "כאשר מתקבלת תשובה חיובית לנגיף הפפילומה (HPV), עולה לעיתים השאלה אם צריך להתחיל להשתמש בקונדומים גם בזוגיות קבועה וממושכת.\n\n\nנגיף הפפילומה מועבר בקלות יחסית במגע מיני, ושיעורי ההדבקה בו גבוהים. לכן, כאשר בני זוג מקיימים יחסי מין לאורך תקופה ממושכת, ואצל האישה התקבלה בדיקה חיובית, סביר ששניהם כבר נחשפו לנגיף.\n\n\nאז אין המלצה גורפת להתחיל להשתמש בקונדומים רק בעקבות בדיקת HPV חיובית. עם זאת, אין פירוש הדבר שלקונדומים אין תועלת. ה־CDC מציין כי שימוש נכון ועקבי בקונדומים עשוי להפחית את הסיכון להדבקה ואף לקצר את משך הזמן עד להיעלמות הנגיף בבדיקות.",
+    "publishedAt": "2026-11-08T15:05:34Z",
+    "thumbnailUrl": "https://i.ytimg.com/vi/rlu4hsz8psM/maxresdefault.jpg",
+    "availability": "available",
+    "lastSyncedAt": "2026-12-13T20:49:54Z",
+    "durationSeconds": 16
+  },
+  "classification": {
+    "primaryCategoryIds": [
+      "hpv-and-cervical-health",
+      "contraception"
+    ],
+    "primaryTagIds": [
+      "hpv",
+      "hpv-transmission",
+      "hpv-infection",
+      "hpv-clearance",
+      "sti",
+      "condoms"
+    ],
+    "secondaryTagIds": [
+      "hpv-testing",
+      "high-risk-hpv",
+      "intimacy",
+      "sexual-health",
+      "prevention",
+      "preventive-care",
+      "misconceptions",
+      "facts-vs-myths",
+      "contraception-myths",
+      "anxiety",
+      "mental-health"
+    ]
+  },
+  "priority": 1,
+  "displayOrder": null,
+  "clinical": {
+    "lastReviewedAt": "2026-12-13"
+  },
+  "publishing": {
+    "status": "published",
+    "publishedAt": "2026-12-13"
+  },
+  "timestamps": {
+    "createdAt": null,
+    "updatedAt": null
+  }
+}
