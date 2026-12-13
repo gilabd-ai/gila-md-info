@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "id": "node-0086",
+  "slug": "bleeding-after-pap-smear-and-family-purity",
+  "youtube": {
+    "videoId": "m-zZZjsPTqQ",
+    "orientation": "short",
+    "title": "דימום אחרי בדיקת פאפ -- האם הוא אוסר את האישה מבחינה הלכתית?",
+    "description": "רבות מהנשים השומרות על טהרת המשפחה חוששות במיוחד מהופעת דימום לאחר בדיקת פאפ.\n\n\nהחשש מובן. לאחר בדיקת פאפ עלול להופיע דימום קל, אך מבחינה הלכתית יש חשיבות למקור הדימום ולא רק לעצם הופעתו.\n\n\nדימום שנגרם מבדיקת הפאפ מקורו בפציעה שטחית של רקמת צוואר הרחם, ולא בחלל הרחם. לכן, דימום זה אינו אוסר את האישה מבחינה הלכתית.\n\n\nאם הופיע דימום בזמן בדיקת הפאפ, כדאי לברר עם הרופאה אם מקורו בצוואר הרחם כתוצאה מהבדיקה.\n\n\nאם יש ספק לגבי מקור הדימום, מומלץ להתייעץ עם רב או יועצת הלכה.",
+    "publishedAt": "2026-11-16T17:08:59Z",
+    "thumbnailUrl": "https://i.ytimg.com/vi/m-zZZjsPTqQ/maxresdefault.jpg",
+    "availability": "available",
+    "lastSyncedAt": "2026-12-13T21:35:20Z",
+    "durationSeconds": 19
+  },
+  "classification": {
+    "primaryCategoryIds": [
+      "hpv-and-cervical-health",
+      "gynecological-exams"
+    ],
+    "primaryTagIds": [
+      "pap-smear",
+      "spotting",
+      "cervix",
+      "speculum-exam",
+      "pelvic-exam",
+      "halakha",
+      "family-purity"
+    ],
+    "secondaryTagIds": [
+      "abnormal-bleeding",
+      "screening",
+      "cervical-prevention",
+      "hpv-testing",
+      "examination-anxiety",
+      "exam-preparation",
+      "patient-comfort",
+      "misconceptions",
+      "facts-vs-myths",
+      "preventive-care",
+      "routine-checkup"
+    ]
+  },
+  "priority": 1,
+  "displayOrder": null,
+  "clinical": {
+    "lastReviewedAt": "2026-12-13"
+  },
+  "publishing": {
+    "status": "published",
+    "publishedAt": "2026-12-13"
+  },
+  "timestamps": {
+    "createdAt": null,
+    "updatedAt": null
+  }
+}
