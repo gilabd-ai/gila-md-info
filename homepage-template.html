@@ -483,9 +483,28 @@
     text-decoration:none;
   }
   .disclaimer-underline{ text-decoration:underline; }
+  /* ---------- Accessibility: skip link ----------
+     Hidden off-screen until it receives keyboard focus (first Tab on
+     the page), then appears at the top so keyboard / screen-reader
+     users can jump past the fixed header + Topic grid straight to
+     the page's own content. Invisible to mouse/touch visitors. */
+  .skip-link{
+    position:absolute; top:-100px; right:8px; z-index:1000;
+    padding:10px 16px; border-radius:8px;
+    background:#123230; color:#ffffff;
+    font-weight:600; text-decoration:none;
+  }
+  .skip-link:focus{ top:8px; outline:2px solid #ffffff; outline-offset:-4px; }
+  /* Skip-link target: scroll-margin equals this page's fixed-header
+     offset (body padding-top), so jumping here never hides content
+     under the fixed header. Focus outline suppressed only because
+     <main> itself is not an interactive control. */
+  main{ scroll-margin-top:175px; }
+  main:focus{ outline:none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
 
 <!-- Approved shared header/nav, ported verbatim from the other page
      templates — including ids, now that the homepage's old mid-page
@@ -498,14 +517,14 @@
 
 <div class="site-header-fixed">
 <header class="node-header">
-  <button type="button" id="topicSelectorTrigger" class="proto-hamburger" aria-haspopup="dialog" aria-label="{{TOPIC_SELECTOR_LABEL}}">
+  <button type="button" id="topicSelectorTrigger" class="proto-hamburger" aria-haspopup="dialog" aria-label="תפריט ראשי">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <button type="button" id="topicSearchTrigger" class="proto-search" aria-haspopup="dialog" aria-label="{{TOPIC_SELECTOR_LABEL}}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
   </button>
   <div class="header-title-line primary">ד״ר גילה בן-דוד</div>
-  <img class="header-logo" src="data:image/png;base64,{{SITE_LOGO_BASE64}}" alt="Gila MD logo">
+  <img class="header-logo" src="data:image/png;base64,{{SITE_LOGO_BASE64}}" alt="לוגו האתר">
 </header>
 {{TOPIC_NAV_GRID_HTML}}
 </div>
@@ -518,7 +537,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <ul id="topicModalList" class="topic-modal-list" aria-label="{{TOPIC_SELECTOR_LABEL}}">
+    <ul id="topicModalList" class="topic-modal-list" aria-label="תפריט ראשי">
       <li><a class="topic-modal-row" href="/">דף הבית</a></li>
       <li><a class="topic-modal-row" href="{{ALL_TOPICS_BUTTON_URL}}">לכל הנושאים</a></li>
       <li><a class="topic-modal-row" href="/about/">אודות</a></li>
@@ -735,7 +754,7 @@
   })();
 </script>
 
-<main>
+<main id="main-content" tabindex="-1">
   <div class="homepage-photo-wrap">
     <img class="homepage-photo" src="data:image/png;base64,{{HOMEPAGE_PHOTO_BASE64}}" alt="{{HOMEPAGE_PHOTO_ALT}}">
   </div>

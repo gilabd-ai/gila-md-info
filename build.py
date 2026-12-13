@@ -86,6 +86,7 @@ This was the convention already implied by the original project
 
 import argparse
 import html
+from html import escape as html_escape  # for page builders whose local `html` variable shadows the module
 import json
 import re
 import sys
@@ -1023,9 +1024,19 @@ def render_topic_nav_grid_html(primary_id: str | None, primary_label: str | None
 
     def topic_cell(css_class: str, topic_id: str, label: str) -> str:
         href = html.escape(f"/topics/{topic_id}/", quote=True)
-        text = html.escape(_truncate_topic_label_for_nav_grid(label), quote=True)
+        display = _truncate_topic_label_for_nav_grid(label)
+        text = html.escape(display, quote=True)
+        # Accessibility: when the visible label is shortened ("גיל המעבר…"),
+        # give screen readers the full real Topic name instead of the
+        # truncated text. Purely non-visual — no effect on how the cell looks.
+        aria_label_attr = (
+            f' aria-label="{html.escape(label, quote=True)}"' if display != label else ""
+        )
+        # The "current" cell marks this page's own Topic for screen readers
+        # (aria-current), matching its existing visual "current" styling.
+        aria_current_attr = ' aria-current="true"' if css_class == "current" else ""
         return (
-            f'    <a class="topic-nav-cell {css_class}" href="{href}">'
+            f'    <a class="topic-nav-cell {css_class}" href="{href}"{aria_label_attr}{aria_current_attr}>'
             f'<span class="topic-nav-cell-label">{text}</span></a>\n'
         )
 
@@ -1289,7 +1300,10 @@ def build_homepage(published_nodes: list[dict], active_topics: list[dict]) -> Pa
         "{{SOCIAL_FACEBOOK_URL}}": social["Facebook"],
         "{{SOCIAL_TIKTOK_URL}}": social["TikTok"],
         "{{HOMEPAGE_PHOTO_BASE64}}": photo_base64,
-        "{{HOMEPAGE_PHOTO_ALT}}": homepage_cfg["photoAlt"],
+        # Escaped: the alt text contains a literal ASCII quote (ד"ר), which
+        # would otherwise end the alt="..." attribute early (screen readers
+        # heard only "ד").
+        "{{HOMEPAGE_PHOTO_ALT}}": html_escape(homepage_cfg["photoAlt"], quote=True),
         "{{HOMEPAGE_WELCOME_HTML}}": welcome_html,
         "{{TOPIC_NAV_GRID_HTML}}": topic_nav_grid_html,
         "{{TOPIC_SELECTOR_LABEL}}": homepage_cfg["topicSelectorLabel"],
@@ -1453,7 +1467,7 @@ def build_about_page(active_topics: list[dict]) -> Path:
         "{{UI_BACK_BUTTON_TEXT}}": site_config["uiLabels"]["backButtonText"],
         "{{ABOUT_HEADING}}": about_cfg["heading"],
         "{{ABOUT_PHOTO_BASE64}}": photo_base64,
-        "{{ABOUT_PHOTO_ALT}}": about_cfg["photoAlt"],
+        "{{ABOUT_PHOTO_ALT}}": html_escape(about_cfg["photoAlt"], quote=True),  # see HOMEPAGE_PHOTO_ALT
         "{{ABOUT_PARAGRAPHS_HTML}}": paragraphs_html,
         "{{DISCLAIMER_ICON}}": site_config["disclaimer"]["icon"],
         "{{DISCLAIMER_SHORT_TEXT}}": site_config["disclaimer"]["shortText"],
