@@ -417,6 +417,15 @@
   .back-link.show{ display:flex; }
   .back-link:hover{ background: rgba(242,90,166,0.18); }
   .back-link svg{ width:18px; height:18px; flex:none; }
+  /* Bulleted list inside the text block (Accessibility Statement). */
+  .disclaimer-block .statement-list{
+    font-size:14.5px;
+    line-height:1.75;
+    margin:-8px 0 16px;
+    padding-inline-start:22px;
+  }
+  .disclaimer-block .statement-list li{ margin-bottom:6px; }
+  .disclaimer-block a{ color:#1155cc; }
   /* ---------- Accessibility: skip link ----------
      Hidden off-screen until it receives keyboard focus (first Tab on
      the page), then appears at the top so keyboard / screen-reader
@@ -472,6 +481,7 @@
       <li><a class="topic-modal-row" href="{{ALL_TOPICS_BUTTON_URL}}">לכל הנושאים</a></li>
       <li><a class="topic-modal-row" href="/about/">אודות</a></li>
       <li><a class="topic-modal-row" href="{{DISCLAIMER_LINK_URL}}">דיסקליימר רפואי</a></li>
+      <li><a class="topic-modal-row" href="/accessibility/">הצהרת נגישות</a></li>
     </ul>
   </div>
 </div>

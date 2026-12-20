@@ -1346,10 +1346,37 @@ def build_disclaimer_page(active_topics: list[dict]) -> Path:
     the shared sticky home-nav-bar already in the header, so there is
     no separate Home button here. No video, no Related Knowledge cards.
     """
+    return _build_text_page(active_topics, "medicalDisclaimerPage", "medical-disclaimer")
+
+
+def build_accessibility_page(active_topics: list[dict]) -> Path:
+    """
+    Build the Accessibility Statement page (הצהרת נגישות) at
+    dist/accessibility/index.html, required by Israeli accessibility
+    regulation 35ה. Same layout/template as the Medical Disclaimer page
+    (disclaimer-template.html) — title, text, "last updated" line, bottom
+    buttons — with its own text from site-config.json's
+    accessibilityStatementPage. Linked from every page's hamburger menu
+    and footer.
+    """
+    return _build_text_page(active_topics, "accessibilityStatementPage", "accessibility")
+
+
+def _build_text_page(active_topics: list[dict], config_key: str, out_subdir: str) -> Path:
+    """
+    Shared builder for the plain text pages that use disclaimer-template.html
+    (Medical Disclaimer, Accessibility Statement). `config_key` names the
+    site-config.json section ({pageTitle, title, lastUpdated, paragraphs});
+    `out_subdir` is both the dist/ folder and the page's URL path.
+
+    Each entry of `paragraphs` is wrapped in <p>, except an entry that is
+    itself a list block (starts with "<ul"), which is emitted as-is — a
+    <ul> can't legally live inside a <p>.
+    """
     template = (BASE_DIR / "disclaimer-template.html").read_text(encoding="utf-8")
     site_config = json.loads((BASE_DIR / "site-config.json").read_text(encoding="utf-8"))
     social = {s["platform"]: s["url"] for s in site_config["socialLinks"]}
-    disclaimer_cfg = site_config["medicalDisclaimerPage"]
+    disclaimer_cfg = site_config[config_key]
     logo_base64 = (BASE_DIR / site_config["header"]["logoImagePath"]).read_text(encoding="utf-8").strip()
     # Shared header's search icon reuses the same Topic Selector data as
     # every other page.
@@ -1358,7 +1385,10 @@ def build_disclaimer_page(active_topics: list[dict]) -> Path:
     # cell — see render_topic_nav_grid_html() for what None/None means.
     topic_nav_grid_html = render_topic_nav_grid_html(None, None, site_config, active_topics)
 
-    paragraphs_html = "\n".join(f"    <p>{p}</p>" for p in disclaimer_cfg["paragraphs"])
+    paragraphs_html = "\n".join(
+        f"    {p}" if p.lstrip().startswith("<ul") else f"    <p>{p}</p>"
+        for p in disclaimer_cfg["paragraphs"]
+    )
 
     # Use the disclaimer's own first paragraph as the source text for the
     # short meta description -- it's real, on-page content, same principle
@@ -1369,7 +1399,7 @@ def build_disclaimer_page(active_topics: list[dict]) -> Path:
     seo_meta_tags = render_seo_meta_tags(
         page_title=disclaimer_cfg["title"],
         description=seo_description,
-        path="/medical-disclaimer/",
+        path=f"/{out_subdir}/",
         image_url="",
         site_config=site_config,
     )
@@ -1406,9 +1436,9 @@ def build_disclaimer_page(active_topics: list[dict]) -> Path:
 
     remaining = re.findall(r"\{\{[A-Z_]+\}\}", html)
     if remaining:
-        raise SystemExit(f"BUILD FAILED — unresolved tokens on disclaimer page: {set(remaining)}")
+        raise SystemExit(f"BUILD FAILED — unresolved tokens on {out_subdir} page: {set(remaining)}")
 
-    out_dir = DIST_DIR / "medical-disclaimer"
+    out_dir = DIST_DIR / out_subdir
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "index.html"
     out_path.write_text(html, encoding="utf-8")
@@ -1781,6 +1811,7 @@ def build_all_published():
     built_paths = [build_node(n, nodes_by_id, active_topics, published_only=True) for n in buildable]
     build_homepage(buildable, active_topics)
     build_disclaimer_page(active_topics)
+    build_accessibility_page(active_topics)
     build_about_page(active_topics)
     for topic in active_topics:
         build_topic_page(topic, site_config, active_topics)
@@ -1791,7 +1822,7 @@ def build_all_published():
 
     sitemap_eligible = [n for n in buildable if not _is_internal_only(n, registry)]
     built_page_paths = (
-        ["/", "/medical-disclaimer/", "/about/", "/topics/"]
+        ["/", "/medical-disclaimer/", "/accessibility/", "/about/", "/topics/"]
         + [f"/nodes/{n['slug']}/" for n in sitemap_eligible]
         + [f"/topics/{t['id']}/" for t in active_topics]
     )
@@ -1809,6 +1840,7 @@ def build_all_published():
             print(f"  - {n['slug']} (status: {n['publishing']['status']})")
     print("Built homepage: dist/index.html")
     print("Built Medical Disclaimer page: dist/medical-disclaimer/index.html")
+    print("Built Accessibility Statement page: dist/accessibility/index.html")
     print("Built About page: dist/about/index.html")
     print(f"Built {len(active_topics)} active Topic page(s) + dist/topics/index.html:")
     for t in active_topics:
@@ -1854,6 +1886,7 @@ def build_single_for_dev(slug: str):
     out_path = build_node(matches[0], nodes_by_id, active_topics, published_only=True)
     build_homepage(published, active_topics)
     build_disclaimer_page(active_topics)
+    build_accessibility_page(active_topics)
 
     print(f"Built dev preview: {out_path}")
     print("Also refreshed dist/index.html and dist/medical-disclaimer/index.html")

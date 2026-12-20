@@ -460,6 +460,17 @@
     text-decoration:none;
   }
   .disclaimer-underline{ text-decoration:underline; }
+  /* Footer link to the Accessibility Statement (regulation 35ה requires
+     it in a prominent place) — same small grey style as the disclaimer
+     line directly above it. */
+  .site-a11y-link{
+    display:inline-block;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    color:#5c6b64;
+    text-decoration:underline;
+    margin:6px 0 4px;
+  }
   /* ---------- Accessibility: skip link ----------
      Hidden off-screen until it receives keyboard focus (first Tab on
      the page), then appears at the top so keyboard / screen-reader
@@ -515,6 +526,7 @@
       <li><a class="topic-modal-row" href="{{ALL_TOPICS_BUTTON_URL}}">לכל הנושאים</a></li>
       <li><a class="topic-modal-row" href="/about/">אודות</a></li>
       <li><a class="topic-modal-row" href="{{DISCLAIMER_LINK_URL}}">דיסקליימר רפואי</a></li>
+      <li><a class="topic-modal-row" href="/accessibility/">הצהרת נגישות</a></li>
     </ul>
   </div>
 </div>
@@ -742,6 +754,7 @@
   </script>
 
   <a class="site-disclaimer" href="{{DISCLAIMER_LINK_URL}}">{{DISCLAIMER_ICON}} {{DISCLAIMER_SHORT_TEXT}} <span class="disclaimer-underline">{{DISCLAIMER_LINK_PREFIX}} {{DISCLAIMER_LINK_TEXT}}</span>.</a>
+  <a class="site-a11y-link" href="/accessibility/">הצהרת נגישות</a>
 </main>
 
 <span id="pageScrollHint" class="page-scroll-hint" aria-hidden="true">

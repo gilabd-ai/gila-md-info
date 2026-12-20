@@ -194,6 +194,10 @@ Manual trigger only (`workflow_dispatch`) — sync one Node by slug, or all Node
 
 Never add a `[skip ci]` (or similarly worded) tag to any commit message in this repo. That exact phrase has a separate, unrelated meaning to Cloudflare Pages specifically — it tells Cloudflare to skip deploying — which would silently prevent the live site from ever picking up the change. This was caught and deliberately removed once already; don't reintroduce it.
 
+## Accessibility Statement — `/accessibility/`
+
+Built by `build_accessibility_page()` from `site-config.json`'s `accessibilityStatementPage`, through `_build_text_page()` — the same builder and template (`disclaimer-template.html`) as the Medical Disclaimer page, so a change to that template affects both. Linked from every page's hamburger menu, and from the footer of every page except the two text pages themselves. The statement describes the site's real state: update it if an accessibility feature it lists is changed or removed, and never claim a professional audit or certification that didn't happen.
+
 ## Known, deliberate gaps — do not "fix" without asking first
 
 * Public category display names now exist (`categoryLabelsHe` in the registry, used by the Homepage Topic Selector and Topic pages) — but `BreadcrumbList` / other Knowledge-Center-style JSON-LD is still explicitly out of scope (see Search Foundations below); adding it needs a fresh decision, not just because the labels now exist.
