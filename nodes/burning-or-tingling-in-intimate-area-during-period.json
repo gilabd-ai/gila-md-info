@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "id": "node-0087",
+  "slug": "burning-or-tingling-in-intimate-area-during-period",
+  "youtube": {
+    "videoId": "yc74O1XiC_U",
+    "orientation": "short",
+    "title": "למה יש צריבה או עקצוץ באזור האינטימי בזמן המחזור? | הסיבות האפשריות",
+    "description": "יש נשים שמרגישות צריבה, עקצוץ או אי־נוחות באזור האינטימי רק בימי המחזור, כשהתחושות נעלמות עם סיום הווסת וחוזרות שוב בחודש הבא.\n\nהתחושות עשויות להיות קשורות לשינויים הפיזיולוגיים שמתרחשים בזמן הווסת ולרגישות מוגברת של האזור בתקופה זו.\n\nגם נשים שמשתמשות בטמפונים ולא בתחבושות עשויות לחוות את התופעה, כך שלא תמיד מדובר בגירוי חיצוני.\n\nהמנגנון המדויק עדיין אינו ברור לחלוטין, וייתכן שמדובר בשילוב של כמה גורמים הקשורים למחזור החודשי.",
+    "publishedAt": "2026-11-20T14:05:43Z",
+    "thumbnailUrl": "https://i.ytimg.com/vi/yc74O1XiC_U/maxresdefault.jpg",
+    "availability": "available",
+    "lastSyncedAt": "2026-12-26T17:50:24Z",
+    "durationSeconds": 27
+  },
+  "classification": {
+    "primaryCategoryIds": [
+      "vulva-and-vagina",
+      "menstruation"
+    ],
+    "primaryTagIds": [
+      "vulva",
+      "vagina",
+      "menstruation",
+      "itching",
+      "vaginal-itching"
+    ],
+    "secondaryTagIds": [
+      "menstrual-cycle",
+      "menstrual-health",
+      "menstrual-education",
+      "vaginal-discharge",
+      "yeast-infection",
+      "vaginal-odor",
+      "warning-signs",
+      "adolescent-health",
+      "puberty",
+      "first-period",
+      "adolescence"
+    ]
+  },
+  "priority": 1,
+  "displayOrder": null,
+  "clinical": {
+    "lastReviewedAt": "2026-12-26"
+  },
+  "publishing": {
+    "status": "published",
+    "publishedAt": "2026-12-26"
+  },
+  "timestamps": {
+    "createdAt": null,
+    "updatedAt": null
+  }
+}
