@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "id": "node-0088",
+  "slug": "does-a-pap-smear-hurt",
+  "youtube": {
+    "videoId": "MZjCtM3bCnk",
+    "orientation": "short",
+    "title": "האם בדיקת פאפ כואבת? מה באמת מרגישים בזמן הבדיקה?",
+    "description": "החשש מכאב בזמן בדיקת פאפ גורם לחלק מהנשים לדחות את הבדיקה או להימנע ממנה.\n\n\nכדאי להבין שבדיקת הפאפ היא חלק קצר מהבדיקה הגינקולוגית, ואצל רוב הנשים, עיקר אי־הנוחות נגרמת מהחדרת המפסק ( הספקולום) ולא מביצוע בדיקת הפאפ עצמה.\n\n\nחוויית הכאב משתנה מאישה לאישה, ואצל רוב הנשים מדובר באי־נוחות קלה וקצרה.\n\nעם זאת  ישנן נשים שהבדיקה כואבת להן יותר.\n\n\nאם את חוששת מכאב, כדאי לשתף את הרופאה מראש. שימוש במפסק קטן יותר, החדרה איטית והתאמת תנוחת הבדיקה יכולים להפחית את אי־הנוחות.\n\n\nבדיקת פאפ היא חלק חשוב מבדיקות הסקר לגילוי מוקדם של שינויים טרום־סרטניים בצוואר הרחם, וניתן לבקש התאמות שיקלו עלייך.",
+    "publishedAt": "2026-12-13T18:55:26Z",
+    "thumbnailUrl": "https://i.ytimg.com/vi/MZjCtM3bCnk/maxresdefault.jpg",
+    "availability": "available",
+    "lastSyncedAt": "2026-12-26T18:08:06Z",
+    "durationSeconds": 23
+  },
+  "classification": {
+    "primaryCategoryIds": [
+      "gynecological-exams",
+      "hpv-and-cervical-health"
+    ],
+    "primaryTagIds": [
+      "pap-smear",
+      "speculum-exam",
+      "examination-pain",
+      "patient-comfort",
+      "pelvic-exam"
+    ],
+    "secondaryTagIds": [
+      "examination-anxiety",
+      "exam-preparation",
+      "examination-position",
+      "cervix",
+      "screening",
+      "cervical-prevention",
+      "hpv-testing",
+      "preventive-care",
+      "routine-checkup",
+      "misconceptions",
+      "facts-vs-myths",
+      "adolescent-health",
+      "adolescence",
+      "medical-myths",
+      "myths"
+    ]
+  },
+  "priority": 1,
+  "displayOrder": null,
+  "clinical": {
+    "lastReviewedAt": "2026-12-26"
+  },
+  "publishing": {
+    "status": "published",
+    "publishedAt": "2026-12-26"
+  },
+  "timestamps": {
+    "createdAt": null,
+    "updatedAt": null
+  }
+}
